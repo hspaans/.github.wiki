@@ -39,6 +39,7 @@ Maintaining repositories is important to keep the relevant otherwise they must b
 
 - [ ]  Bump to Terraform 1.6
 - [ ]  Bump to Python 3.10
+- [ ]  Bump to Debian 12 (bookworm)
 
 ## Repository .github
 
