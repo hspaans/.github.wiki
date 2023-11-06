@@ -1,5 +1,62 @@
 Maintaining repositories is important to keep the relevant otherwise they must be archived. This way it allows to plan and rollout new features.
 
+# Sprint 2024 Cleanup
+
+## General
+
+- [ ]  Bump to Terraform 1.7
+- [ ]  Revert to `pip` instead of `pipenv` for Python projects
+- [ ]  Implement GitHub Action`pip-audit` for Python projects:
+```yaml
+  pip-audit:
+    name: Pip Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Run pip-audit
+        uses: pypa/gh-action-pip-audit@v1.0.8
+        with:
+          inputs: requirements.txt
+```
+
+## Repository .github
+
+- [ ]  Bump versions for Ansible Playbook CI
+
+## Ansible Role
+
+- [ ]  Add Ubuntu 24.04 to roles
+
+## Molecule Container Images
+
+- [ ]  Add Ubuntu 24.04
+
+# Autumn 2023 Cleanup
+
+## General
+
+- [ ]  Bump to Terraform 1.6
+- [ ]  Bump to Python 3.10
+
+## Repository .github
+
+- [ ]  Bump versions for Ansible Playbook CI
+
+## Ansible Role
+
+- [ ]  Drop Debian 10 (buster)
+- [ ]  Drop tmpfs from ``molecule/{debian,ubuntu}/molecule.yml``
+- [ ]  All plays should be named. ansible-lint(name[play])
+  - [ ]   ``tests/test.yml``
+- [ ]  use FQCN for builtin module actions: ``apt``, ``yum``, ``package``
+  - [ ]   ``molecule/resources/playbooks/prepare.yml``
+
+## Molecule Container Images
+
+None
+
 # Spring 2023 Cleanup
 
 ## Repository .github
@@ -20,25 +77,6 @@ None
 ## Molecule Container Images
 
 - [ ]  Drop Ubuntu 18.04
-
-# Autumn 2023 Cleanup
-
-## Repository .github
-
-- [ ]  Bump versions for Ansible Playbook CI
-
-## Ansible Role
-
-- [ ]  Drop Debian 10 (buster)
-- [ ]  Drop tmpfs from ``molecule/{debian,ubuntu}/molecule.yml``
-- [ ]  All plays should be named. ansible-lint(name[play])
-  - [ ]   ``tests/test.yml``
-- [ ]  use FQCN for builtin module actions: ``apt``, ``yum``, ``package``
-  - [ ]   ``molecule/resources/playbooks/prepare.yml``
-
-## Molecule Container Images
-
-None
 
 # Open Items
 
