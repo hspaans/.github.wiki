@@ -24,6 +24,7 @@ Maintaining repositories is important to keep the relevant otherwise they must b
 ## Repository .github
 
 - [ ]  Bump versions for Ansible Playbook CI
+- [ ]  Drop `.github/workflows/typescript-node-lint.yml`
 
 ## Ansible Role
 
