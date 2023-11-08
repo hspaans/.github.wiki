@@ -1,5 +1,3 @@
-# Sprint 2024 Cleanup
-
 ## General
 
 - [ ]  Bump to Terraform 1.7
