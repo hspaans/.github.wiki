@@ -6,7 +6,7 @@ Maintaining repositories is important to keep the relevant otherwise they must b
 
 - [ ]  Bump to Terraform 1.7
 - [ ]  Revert to `pip` instead of `pipenv` for Python projects
-- [ ]  Implement GitHub Action`pip-audit` for Python projects:
+- [ ]  Implement GitHub Action `pip-audit` for Python projects:
 ```yaml
   pip-audit:
     name: Pip Audit
@@ -19,6 +19,46 @@ Maintaining repositories is important to keep the relevant otherwise they must b
         uses: pypa/gh-action-pip-audit@v1.0.8
         with:
           inputs: requirements.txt
+```
+- [ ]  Implement GitHub Action `dependency-review` for public projects:
+```yaml
+# Dependency Review Action
+#
+# This Action will scan dependency manifest files that change as part of a Pull Request, surfacing known-vulnerable versions of the packages declared or updated in the PR. Once installed, if the workflow run is marked as required, PRs introducing known-vulnerable packages will be blocked from merging.
+#
+# Source repository: https://github.com/actions/dependency-review-action
+# Public documentation: https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review#dependency-review-enforcement
+# SPDX overview: https://spdx.org/licenses/
+---
+name: 'Dependency Review'
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  dependency-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 'Checkout Repository'
+        uses: actions/checkout@v3
+      - name: 'Dependency Review'
+        uses: actions/dependency-review-action@v3
+        with:
+          fail-on-severity: critical
+          allow-licenses:
+            - 'GPL-2.0-only'
+            - 'GPL-3.0-only'
+            - 'LGPL-2.1-only'
+            - 'LGPL-3.0-only'
+            - 'MIT'
+            - 'MPL-1.1'
+            - 'MPL-2.0'
+            - `Apache-1.1`
+            - `Apache-2.0`
+          comment-summary-in-pr: always
 ```
 
 ## Repository .github
