@@ -56,8 +56,8 @@ jobs:
             - 'MIT'
             - 'MPL-1.1'
             - 'MPL-2.0'
-            - `Apache-1.1`
-            - `Apache-2.0`
+            - 'Apache-1.1'
+            - 'Apache-2.0'
           comment-summary-in-pr: always
 ```
 
