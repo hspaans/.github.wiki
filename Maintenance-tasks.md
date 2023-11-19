@@ -43,21 +43,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 'Checkout Repository'
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
       - name: 'Dependency Review'
         uses: actions/dependency-review-action@v3
         with:
           fail-on-severity: critical
-          allow-licenses:
-            - 'GPL-2.0-only'
-            - 'GPL-3.0-only'
-            - 'LGPL-2.1-only'
-            - 'LGPL-3.0-only'
-            - 'MIT'
-            - 'MPL-1.1'
-            - 'MPL-2.0'
-            - 'Apache-1.1'
-            - 'Apache-2.0'
+          allow-licenses: GPL-2.0-only, GPL-3.0-only, LGPL-2.1-only, LGPL-3.0-only, MIT, MPL-1.1, MPL-2.0, Apache-1.1, Apache-2.0
           comment-summary-in-pr: always
 ```
 
