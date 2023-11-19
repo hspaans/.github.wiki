@@ -116,3 +116,7 @@ None
 - [ ]  ``ansible-lint`` should be installed for the Ansible Language Server to work correctly
 - [ ]  integrate action [Dependency Review](https://github.com/marketplace/actions/dependency-review) into workflows
   - [ ]  Create file ``OWNER/REPOSITORY/dependency-review-config.yml@master``
+
+# Roadmaps
+
+* https://docs.ansible.com/ansible/devel/roadmap/ansible_roadmap_index.html
