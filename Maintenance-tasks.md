@@ -30,7 +30,7 @@ Maintaining repositories is important to keep the relevant otherwise they must b
 # Public documentation: https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review#dependency-review-enforcement
 # SPDX overview: https://spdx.org/licenses/
 ---
-name: 'Dependency Review'
+name: Dependency Review
 on:
   pull_request:
 
@@ -40,11 +40,14 @@ permissions:
 
 jobs:
   dependency-review:
+    name: Dependency Review
     runs-on: ubuntu-latest
+
     steps:
-      - name: 'Checkout Repository'
+      - name: Checkout Code
         uses: actions/checkout@v4
-      - name: 'Dependency Review'
+
+      - name: Dependency Review
         uses: actions/dependency-review-action@v3
         with:
           fail-on-severity: critical
@@ -60,6 +63,9 @@ jobs:
 ## Ansible Role
 
 - [ ]  Add Ubuntu 24.04 to roles
+- [ ]  Add ``.gitattributes`` to repositories
+- [ ]  Add ``.devcontainer/devcontainer.json`` to repositories
+- [ ]  Remove the `schedule` trigger in ``.github/workflows/ci.yml``
 
 ## Molecule Container Images
 
@@ -102,8 +108,8 @@ None
 - [ ]  Drop support for Ubuntu 18.04
 - [ ]  Drop support for all CentOS versions
 - [ ]  Drop support for non-LTS distribution Fedora
-- [ ]  Set min_ansible_version: 7.0.0 in meta/main.yml
-- [ ]  Remove .github/stale.yml file
+- [ ]  Set `min_ansible_version: 7.0.0` in ``meta/main.yml``
+- [ ]  Remove ``.github/stale.yml`` file
 - [ ]  Add/update devcontainer configuration
 - [ ]  Remove ``open-pull-requests-limit: 10`` from ``.github/dependabot.yml``
 
