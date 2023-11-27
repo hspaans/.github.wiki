@@ -50,9 +50,9 @@ jobs:
       - name: Dependency Review
         uses: actions/dependency-review-action@v3
         with:
-          fail-on-severity: critical
           allow-licenses: GPL-2.0-only, GPL-3.0-only, LGPL-2.1-only, LGPL-3.0-only, MIT, MPL-1.1, MPL-2.0, Apache-1.1, Apache-2.0
           comment-summary-in-pr: always
+          fail-on-severity: critical
 ```
 
 ## Repository .github
@@ -95,27 +95,6 @@ jobs:
 ## Molecule Container Images
 
 None
-
-# Spring 2023 Cleanup
-
-## Repository .github
-
-None
-
-## Ansible Roles
-
-- [ ]  Drop support for Debian 9 and before
-- [ ]  Drop support for Ubuntu 18.04
-- [ ]  Drop support for all CentOS versions
-- [ ]  Drop support for non-LTS distribution Fedora
-- [ ]  Set `min_ansible_version: 7.0.0` in ``meta/main.yml``
-- [ ]  Remove ``.github/stale.yml`` file
-- [ ]  Add/update devcontainer configuration
-- [ ]  Remove ``open-pull-requests-limit: 10`` from ``.github/dependabot.yml``
-
-## Molecule Container Images
-
-- [ ]  Drop Ubuntu 18.04
 
 # Open Items
 
